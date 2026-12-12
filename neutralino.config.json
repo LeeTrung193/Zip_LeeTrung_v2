@@ -1,0 +1,45 @@
+{
+  "applicationId": "vn.leetrung.zip",
+  "cli": {
+    "binaryName": "ZipByLeeTrung",
+    "binaryVersion": "6.5.0",
+    "clientLibrary": "/resources/js/neutralino.js",
+    "clientVersion": "6.5.0",
+    "extensionsPath": "/extensions/",
+    "resourcesPath": "/resources/"
+  },
+  "defaultMode": "window",
+  "documentRoot": "/resources/",
+  "enableNativeAPI": true,
+  "enableServer": true,
+  "modes": {
+    "window": {
+      "alwaysOnTop": false,
+      "borderless": false,
+      "center": true,
+      "enableInspector": false,
+      "exitProcessOnClose": true,
+      "fullScreen": false,
+      "height": 820,
+      "hidden": false,
+      "icon": "/resources/icons/appIcon.png",
+      "maximize": false,
+      "minHeight": 620,
+      "minWidth": 920,
+      "resizable": true,
+      "title": "Zip by LeeTrung — Nén & Giải nén",
+      "width": 1240
+    }
+  },
+  "nativeAllowList": [
+    "app.*",
+    "os.*",
+    "window.*",
+    "filesystem.*",
+    "debug.log",
+    "events.*"
+  ],
+  "port": 0,
+  "url": "/",
+  "version": "2.0.0"
+}
