@@ -1,0 +1,61 @@
+name: Build and release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Neutralinojs CLI
+        run: npm install -g @neutralinojs/neu
+
+      - name: Download Neutralino binaries
+        run: neu update
+
+      - name: Build app
+        run: neu build --release
+
+      - name: Download 7-Zip extra (native engine)
+        shell: pwsh
+        run: |
+          Invoke-WebRequest "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-extra.7z" -OutFile extra.7z
+          & "C:\Program Files\7-Zip\7z.exe" x extra.7z -oextra -y | Out-Null
+          Copy-Item "extra\x64\7za.exe" "vendor\7zip\7za.exe"
+
+      - name: Install NSIS
+        run: choco install nsis -y --no-progress
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          & "C:\Program Files (x86)\NSIS\makensis.exe" installer\ZipByLeeTrung.nsi
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZipByLeeTrung
+          path: |
+            dist/ZipByLeeTrung_Setup.exe
+            version.json
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/ZipByLeeTrung_Setup.exe
+            version.json
+          generate_release_notes: true
