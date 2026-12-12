@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zip by LeeTrung — Nén &amp; Giải nén</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="window">
+  <!-- Thanh thương hiệu + menu -->
+  <header class="titlebar">
+    <img src="icons/appIcon.png" alt="" class="title-icon" onerror="this.style.display='none'">
+    <div class="title-text">
+      <div class="title-name">ZIP BY LEETRUNG</div>
+      <div class="title-sub">Nén &amp; giải nén file · v2.0 · độ rõ mặc định 93%</div>
+    </div>
+    <nav class="menubar" id="menubar">
+      <div class="menu" data-menu="file"><button>Tập tin</button>
+        <div class="dropdown">
+          <button data-act="open">📂 Mở file nén… <kbd>Ctrl+O</kbd></button>
+          <button data-act="addFiles">＋ Thêm file vào danh sách…</button>
+          <button data-act="addFolder">＋ Thêm thư mục vào danh sách…</button>
+          <hr>
+          <button data-act="closeArchive">✕ Đóng file nén, về danh sách chờ</button>
+        </div>
+      </div>
+      <div class="menu" data-menu="cmd"><button>Lệnh</button>
+        <div class="dropdown">
+          <button data-act="compress">🗜️ Nén thành file… <kbd>Alt+A</kbd></button>
+          <button data-act="extract">📤 Giải nén… <kbd>Alt+E</kbd></button>
+          <button data-act="test">✔ Kiểm tra file nén <kbd>Alt+T</kbd></button>
+          <button data-act="view">👁 Xem file đã chọn</button>
+          <button data-act="delete">🗑 Xóa mục đã chọn <kbd>Del</kbd></button>
+          <hr>
+          <button data-act="selectAll">☑ Chọn tất cả <kbd>Ctrl+A</kbd></button>
+          <button data-act="find">🔍 Tìm trong danh sách <kbd>Ctrl+F</kbd></button>
+        </div>
+      </div>
+      <div class="menu" data-menu="tools"><button>Công cụ</button>
+        <div class="dropdown">
+          <button data-act="info">ℹ️ Thông tin file nén</button>
+          <button data-act="profiles">🎛 Hồ sơ nén…</button>
+          <button data-act="history">🕘 Lịch sử thao tác</button>
+          <button data-act="sha256">🔏 Tạo mã kiểm tra SHA-256</button>
+          <button data-act="batchExtract">📚 Giải nén hàng loạt nhiều file nén…</button>
+          <button data-act="benchmark">⚡ Đo tốc độ nén trên máy này</button>
+          <button data-act="convert">🔄 Chuyển đổi định dạng file nén…</button>
+          <button data-act="splitJoin">✂️ Chia nhỏ / ghép file bất kỳ…</button>
+          <button data-act="verifyHash">✅ Kiểm chứng mã SHA-256…</button>
+          <button data-act="diagnostics">🩺 Kiểm tra hệ thống &amp; động cơ</button>
+          <button data-act="syncArchive">🔁 Cập nhật / đồng bộ file nén…</button>
+          <button data-act="duplicates">👥 Tìm file trùng nội dung</button>
+          <button data-act="quarantine">🧫 Khu cách ly virus…</button>
+          <button data-act="recovery">🩹 File khôi phục .rev…</button>
+          <button data-act="errorLog">📋 Nhật ký lỗi…</button>
+          <button data-act="checkUpdate">🔄 Kiểm tra cập nhật</button>
+        </div>
+      </div>
+      <div class="menu" data-menu="fav"><button>Ưa thích</button>
+        <div class="dropdown">
+          <button data-act="profiles">🎛 Hồ sơ nén ưa thích…</button>
+          <button data-act="favDest">⭐ Thư mục giải nén ưa thích…</button>
+          <button data-act="favorites">⭐ Mục ưa thích của tôi…</button>
+          <button data-act="history">🕘 File nén gần đây</button>
+        </div>
+      </div>
+      <div class="menu" data-menu="opt"><button>Tùy chọn</button>
+        <div class="dropdown">
+          <button data-act="themePolice">🎨 Giao diện: Xanh Công an</button>
+          <button data-act="themeRetro">🎨 Giao diện: Retro Hà Nội</button>
+          <button data-act="themeGlass">🎨 Giao diện: Kính 3D trong suốt</button>
+          <button data-act="themes">🎨 Kho giao diện màu…</button>
+          <hr>
+          <button data-act="settings">⚙️ Cài đặt…</button>
+          <button data-act="contextMenu">🖱 Tích hợp chuột phải Explorer</button>
+        </div>
+      </div>
+      <div class="menu" data-menu="help"><button>Trợ giúp</button>
+        <div class="dropdown">
+          <button data-act="guide">📖 Hướng dẫn nhanh</button>
+          <button data-act="about">ℹ️ Về Zip by LeeTrung</button>
+        </div>
+      </div>
+    </nav>
+    <div class="transparency" title="Độ trong suốt của cửa sổ">
+      <span>🎨 Màu · Trong suốt (<span id="transparencyVal">7%</span>)</span>
+      <input type="range" id="transparencyRange" min="0" max="40" value="7">
+    </div>
+  </header>
+
+  <!-- Thanh công cụ -->
+  <div class="toolbar" id="toolbar">
+    <button class="tool" data-act="compress" id="toolCompress"><svg class="tool-ico" viewBox="0 0 24 24" fill="none" stroke="#e8890c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></svg>Thêm</button>
+    <button class="tool" data-act="extract" id="toolExtract"><svg class="tool-ico" viewBox="0 0 24 24" fill="none" stroke="#1a9e6b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4"/><path d="M12 12h9M17 8l4 4-4 4"/></svg>Giải nén đến</button>
+    <button class="tool" data-act="test" id="toolTest"><svg class="tool-ico" viewBox="0 0 24 24" fill="none" stroke="#1a9e6b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Kiểm tra</button>
+    <button class="tool" data-act="view" id="toolView"><svg class="tool-ico" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Xem</button>
+    <button class="tool" data-act="delete" id="toolDelete"><svg class="tool-ico" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>Xóa</button>
+    <button class="tool" data-act="find"><svg class="tool-ico" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Tìm</button>
+    <button class="tool" data-act="wizard"><svg class="tool-ico" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>Trình thuật sĩ</button>
+    <button class="tool" data-act="info" id="toolInfo"><svg class="tool-ico" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Thông tin</button>
+    <button class="tool" data-act="repair" id="toolRepair"><svg class="tool-ico" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/></svg>Sửa chữa</button>
+    <button class="tool" data-act="virusScan" id="toolScan"><svg class="tool-ico" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M12 8v5M12 16.5h.01"/></svg>Quét Virus</button>
+    <button class="tool" data-act="comment" id="toolComment"><svg class="tool-ico" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Chú thích</button>
+    <button class="tool" data-act="sfx"><svg class="tool-ico" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7l6 5-6 5M13 17h7"/></svg>SFX</button>
+    <button class="tool" data-act="settings"><svg class="tool-ico" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Cài đặt</button>
+  </div>
+
+  <!-- Thanh đường dẫn -->
+  <div class="pathbar">
+    <button class="path-btn" id="btnUp" title="Lên thư mục trên">⬆</button>
+    <div class="path-box" id="pathBox">Danh sách chờ nén</div>
+    <button class="path-btn" data-act="addFolder">Chọn thư mục…</button>
+    <button class="path-btn" data-act="open">Chọn đường dẫn…</button>
+    <input type="search" id="searchBox" placeholder="Tìm trong kho nén/thư mục…">
+    <div class="path-mode" id="modeBadge">CHỜ NÉN</div>
+  </div>
+
+  <!-- Bảng file -->
+  <div class="table-wrap" id="dropZone">
+    <aside class="tree-pane" id="treePane">
+      <div class="tree-head">Cây thư mục</div>
+      <div class="tree-body" id="treeBody"></div>
+    </aside>
+    <div class="table-scroll">
+    <table class="file-table" id="fileTable">
+      <thead>
+        <tr>
+          <th data-sort="name" class="col-name">Tên</th>
+          <th data-sort="size" class="col-num">Kích thước</th>
+          <th data-sort="packed" class="col-num">Kích thước nén</th>
+          <th data-sort="ratio" class="col-num">Tỉ lệ</th>
+          <th data-sort="type" class="col-type">Loại</th>
+          <th data-sort="modified" class="col-date">Chỉnh sửa</th>
+          <th class="col-crc">CRC32</th>
+        </tr>
+      </thead>
+      <tbody id="fileRows"></tbody>
+    </table>
+    </div>
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">🗜️</div>
+      <div class="empty-title">Kéo &amp; thả file / thư mục vào đây để nén</div>
+      <div class="empty-sub">hoặc kéo thả file nén (.zip, .7z, .rar, .tar, .gz, .iso…) vào để mở xem bên trong</div>
+    </div>
+  </div>
+
+  <!-- Thanh trạng thái -->
+  <footer class="statusbar">
+    <span id="statusLeft">Sẵn sàng</span>
+    <span id="statusMid"></span>
+    <span id="statusRight">ZIP · 7Z · RAR (giải nén) · TAR · GZ · ISO</span>
+  </footer>
+</div>
+
+<!-- ===== Hộp thoại NÉN ===== -->
+<div class="modal-backdrop" id="compressModal" hidden>
+  <div class="modal wide">
+    <div class="modal-head"><h2>🗜️ Tên và thông số file nén</h2><button class="modal-x" data-close>✕</button></div>
+    <div class="modal-body">
+      <label class="field">
+        <span>Tên file nén</span>
+        <div class="input-suffix">
+          <input type="text" id="cName" placeholder="Ví dụ: Ho-so-thang-12">
+          <span class="suffix" id="cExt">.zip</span>
+        </div>
+      </label>
+      <div class="grid2">
+        <fieldset class="field">
+          <span>Định dạng nén</span>
+          <div class="radio-row" id="cFormat">
+            <label><input type="radio" name="cFormat" value="zip" checked> ZIP</label>
+            <label><input type="radio" name="cFormat" value="7z"> 7Z</label>
+            <label><input type="radio" name="cFormat" value="targz"> TAR.GZ</label>
+            <label><input type="radio" name="cFormat" value="tarbz2"> TAR.BZ2</label>
+            <label><input type="radio" name="cFormat" value="tarxz"> TAR.XZ</label>
+            <label><input type="radio" name="cFormat" value="tar"> TAR</label>
+            <label><input type="radio" name="cFormat" value="sfx"> Tự giải nén (.html)</label>
+          </div>
+          <div class="hint" id="cFormatHint">ZIP: phổ biến nhất, máy nào cũng mở được. Mật khẩu AES-256.</div>
+        </fieldset>
+        <label class="field">
+          <span>Hồ sơ nén (cấu hình sẵn)</span>
+          <div class="input-btn">
+            <select id="cProfile"></select>
+          <button class="btn small" id="cSmart" type="button" style="margin-top:8px">🤖 Tự động chọn tối ưu theo loại file</button>
+            <button class="btn small" id="btnSaveProfile" type="button">Lưu hồ sơ</button>
+          </div>
+        </label>
+      </div>
+      <div class="grid3">
+        <label class="field"><span>Mức nén</span>
+          <select id="cLevel">
+            <option value="0">Lưu trữ (không nén)</option>
+            <option value="1">Nhanh nhất</option>
+            <option value="3">Nhanh</option>
+            <option value="5" selected>Thường</option>
+            <option value="7">Tốt</option>
+            <option value="9">Tốt nhất (nhỏ nhất)</option>
+          </select>
+        </label>
+        <label class="field"><span>Chia nhỏ thành từng phần</span>
+          <select id="cSplit">
+            <option value="0" selected>Không chia</option>
+            <option value="5242880">5 MB — gửi Zalo/email</option>
+            <option value="10485760">10 MB</option>
+            <option value="26214400">25 MB — Gmail</option>
+            <option value="52428800">50 MB</option>
+            <option value="104857600">100 MB</option>
+            <option value="734003200">700 MB — đĩa CD</option>
+            <option value="4026531840">3,75 GB — USB FAT32</option>
+          </select>
+        </label>
+        <label class="field"><span>Tùy chọn thêm</span>
+          <div class="check-col">
+            <label class="check"><input type="checkbox" id="cSolid"> Nén đặc (solid, chỉ 7Z)</label>
+            <label class="check"><input type="checkbox" id="cTimestamp"> Thêm ngày giờ vào tên file</label>
+            <label class="check"><input type="checkbox" id="cSha"> Kèm file mã kiểm tra SHA-256</label>
+          </div>
+        </label>
+      </div>
+      <fieldset class="field">
+        <span>🔒 Mật khẩu bảo vệ</span>
+        <div class="grid2">
+          <input type="password" id="cPassword" placeholder="Mật khẩu (để trống nếu không cần)" autocomplete="new-password">
+          <input type="password" id="cPassword2" placeholder="Nhập lại mật khẩu" autocomplete="new-password">
+        </div>
+        <div class="check-row">
+          <label class="check"><input type="checkbox" id="cShowPw"> Hiện mật khẩu</label>
+          <label class="check"><input type="checkbox" id="cEncryptNames"> Mã hóa cả tên file (chỉ 7Z — không xem được danh sách nếu thiếu mật khẩu)</label>
+        </div>
+        <div class="warn" id="cPwWarn" hidden>⚠️ Mật khẩu hai lần nhập chưa khớp nhau.</div>
+      </fieldset>
+      <details class="advanced">
+        <summary>⚙️ Tùy chọn nâng cao (thuật toán, từ điển, lọc file…)</summary>
+        <div class="grid3" style="margin-top:14px">
+          <label class="field"><span>Thuật toán (chỉ 7Z)</span>
+            <select id="cCodec">
+              <option value="lzma2" selected>LZMA2 — cân bằng</option>
+              <option value="ppmd">PPMd — tốt cho văn bản</option>
+              <option value="copy">Copy — không nén</option>
+            </select>
+          </label>
+          <label class="field"><span>Kích thước từ điển</span>
+            <select id="cDict">
+              <option value="0" selected>Tự động theo mức nén</option>
+              <option value="1">1 MB</option><option value="4">4 MB</option>
+              <option value="16">16 MB</option><option value="32">32 MB</option>
+              <option value="64">64 MB</option><option value="128">128 MB</option>
+            </select>
+          </label>
+          <label class="field"><span>Khối nén đặc (solid block)</span>
+            <select id="cSolidBlock">
+              <option value="off">Tắt</option>
+              <option value="on" selected>Toàn bộ file</option>
+              <option value="4m">4 MB</option><option value="16m">16 MB</option>
+              <option value="64m">64 MB</option><option value="1g">1 GB</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid3">
+          <label class="field"><span>Bộ lọc trước (pre-filter)</span>
+            <select id="cFilter">
+              <option value="auto" selected>Tự động</option>
+              <option value="bcj">BCJ — file chương trình</option>
+              <option value="delta">Delta — dữ liệu bảng/ảnh thô</option>
+              <option value="off">Tắt</option>
+            </select>
+          </label>
+          <label class="field"><span>Lưu đường dẫn</span>
+            <select id="cPathMode">
+              <option value="relative" selected>Tương đối (giữ thư mục con)</option>
+              <option value="none">Không lưu thư mục (phẳng)</option>
+            </select>
+          </label>
+          <label class="field"><span>Loại trừ file khớp mẫu</span>
+            <input type="text" id="cExclude" placeholder="Ví dụ: *.tmp; *.log; Thumbs.db">
+          </label>
+        </div>
+        <div class="check-row">
+          <label class="check"><input type="checkbox" id="cPerFile"> Mỗi file một file nén riêng</label>
+          <label class="check"><input type="checkbox" id="cTestAfter"> Kiểm tra lại sau khi nén</label>
+          <label class="check"><input type="checkbox" id="cDeleteAfter"> Xóa file gốc sau khi nén (chỉ bản .exe)</label>
+        </div>
+      </details>
+      <label class="field"><span>Ghi chú trong file nén (chỉ ZIP)</span>
+        <textarea id="cComment" rows="2" placeholder="Ví dụ: Hồ sơ tháng 12/2026 — Tổ An ninh"></textarea>
+      </label>
+      <div class="summary" id="cSummary"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close>Hủy</button>
+      <button class="btn primary big" id="btnDoCompress">🗜️ Nén ngay</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Hộp thoại GIẢI NÉN ===== -->
+<div class="modal-backdrop" id="extractModal" hidden>
+  <div class="modal">
+    <div class="modal-head"><h2>📤 Giải nén</h2><button class="modal-x" data-close>✕</button></div>
+    <div class="modal-body">
+      <div class="summary" id="xSummary"></div>
+      <label class="field"><span>Mật khẩu (nếu file nén có đặt)</span>
+        <div class="check-row" style="align-items:center">
+          <input type="password" id="xPassword" placeholder="Mật khẩu giải nén…" autocomplete="off" style="flex:1">
+          <label class="check"><input type="checkbox" id="xShowPw"> Hiện</label>
+        </div>
+      </label>
+      <fieldset class="field"><span>Khi file đã tồn tại ở nơi đích</span>
+        <div class="check-col">
+          <label class="check"><input type="radio" name="xMode" value="rename" checked> Giữ file cũ, file mới thêm hậu tố (1), (2)…</label>
+          <label class="check"><input type="radio" name="xMode" value="overwrite"> Ghi đè file cũ</label>
+          <label class="check"><input type="radio" name="xMode" value="skip"> Bỏ qua, không giải nén file đó</label>
+          <label class="check"><input type="radio" name="xMode" value="freshen"> Chỉ giải nén file mới hơn bản đã có (freshen)</label>
+        </div>
+      </fieldset>
+      <label class="check"><input type="checkbox" id="xStripRoot"> Bỏ thư mục gốc chung (giải nén thẳng nội dung bên trong)</label>
+      <label class="check" style="margin-top:9px"><input type="checkbox" id="xAutoScan"> 🦠 Quét an toàn trước khi giải nén, chặn file nguy hiểm (thực thi/script/macro/đuôi kép)</label>
+      <div class="hint" id="xDestHint">Bấm “Giải nén ngay”, phần mềm sẽ hỏi thư mục đích.</div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close>Hủy</button>
+      <button class="btn primary big" id="btnDoExtract">📤 Giải nén ngay</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Hộp thoại chung: thông tin / lịch sử / cài đặt / xem file ===== -->
+<div class="modal-backdrop" id="infoModal" hidden>
+  <div class="modal wide">
+    <div class="modal-head"><h2 id="infoTitle">Thông tin</h2><button class="modal-x" data-close>✕</button></div>
+    <div class="modal-body" id="infoBody"></div>
+    <div class="modal-foot" id="infoFoot"><button class="btn primary" data-close>Đóng</button></div>
+  </div>
+</div>
+
+<!-- Tiến trình -->
+<div class="modal-backdrop" id="progressModal" hidden>
+  <div class="modal small">
+    <div class="modal-head"><h2 id="progressTitle">Đang xử lý…</h2></div>
+    <div class="modal-body">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-text" id="progressText">Vui lòng chờ…</div>
+      <div style="text-align:right;margin-top:16px">
+        <button class="btn danger" id="btnCancelJob">✕ Hủy tác vụ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="fileInput" multiple hidden>
+<input type="file" id="folderInput" webkitdirectory hidden>
+<input type="file" id="archiveInput" multiple hidden
+  accept=".zip,.z01,.z02,.z03,.z04,.z05,.7z,.001,.002,.003,.rar,.r00,.r01,.tar,.gz,.tgz,.bz2,.xz,.zst,.iso,.cab,.jar,.apk,.docx,.xlsx,.pptx,.epub">
+<div class="toast" id="toast" hidden></div>
+
+<script src="js/zip.min.js"></script>
+<script src="js/7zz.umd.js"></script>
+<script src="js/neutralino.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
